@@ -1,0 +1,302 @@
+/* ================= RESET ================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont,
+               "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: #f4f6f8;
+  color: #1f2937;
+  line-height: 1.5;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================= GLOBAL LAYOUT ================= */
+main {
+  flex: 1;
+  padding-top: 60px; /* header height */
+}
+
+.container {
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+/* ================= HEADER ================= */
+header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 60px;
+  background: #0f172a;
+  z-index: 1000;
+}
+
+header .container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header h1 {
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+}
+
+nav {
+  display: flex;
+  gap: 16px;
+}
+
+nav a {
+  font-size: 14px;
+  color: #e5e7eb;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #38bdf8;
+}
+
+/* ================= HERO ================= */
+.content {
+  background: linear-gradient(135deg, #6366f1, #38bdf8);
+  padding: 72px 0;
+  text-align: center;
+  color: white;
+}
+
+.content h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.content p {
+  font-size: 15px;
+  opacity: 0.95;
+  margin-bottom: 20px;
+}
+
+/* ================= BUTTON ================= */
+button,
+.btn {
+  appearance: none;
+  border: none;
+  background: #6366f1;
+  color: white;
+  font-size: 14px;
+  text-align: center;
+  font-weight: 600;
+  padding: 10px 60px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+button:hover,
+.btn:hover {
+  background: #4f46e5;
+  transform: translateY(-1px);
+}
+
+/* ================= HIGHLIGHTS ================= */
+.highlights {
+  background: white;
+  max-width: 760px;
+  margin: 32px auto;
+  padding: 28px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.highlights h2 {
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.highlights li {
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* ================= PRODUCTS ================= */
+.products {
+  padding: 40px 0;
+}
+
+.products .container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 18px;
+}
+
+.product {
+  background: white;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+.product img {
+  height: 120px;
+  margin-bottom: 10px;
+  object-fit: contain;
+}
+
+.product h3 {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.product p {
+  font-size: 14px;
+  font-weight: 600;
+  color: #6366f1;
+  margin-bottom: 10px;
+}
+
+/* ================= LOGIN ================= */
+.login-container {
+  min-height: calc(100vh - 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.login-form {
+  background: white;
+  width: 100%;
+  max-width: 340px;
+  padding: 24px;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.login-form h2 {
+  font-size: 20px;
+  margin-bottom: 18px;
+}
+
+.login-form input {
+  width: 100%;
+  font-size: 14px;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+}
+
+/* ================= CART ================= */
+.cart-container {
+  max-width: 900px;
+  margin-inline: auto;
+  padding: 40px 20px;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 12px;
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.cart-item img {
+  height: 44px;
+  object-fit: contain;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background: #0f172a;
+  color: #cbd5f5;
+  text-align: center;
+  padding: 12px;
+  font-size: 12px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 640px) {
+  header .container {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .content {
+    padding: 56px 0;
+  }
+
+  .content h1 {
+    font-size: 22px;
+  }
+}
+
+/* ================= ADMIN PAGE ================= */
+.admin-page {
+  min-height: calc(100vh - 120px);
+  padding: 40px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.admin-page h2 {
+  margin-bottom: 320px;
+  font-size: 22px;
+  color: #0f172a;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.admin-buttons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.admin-buttons .btn {
+  padding: 10px 40px;
+  flex: 1 1 auto;
+  min-width: 140px;
+}
+
+@media (max-width: 640px) {
+  .admin-page {
+    padding: 32px 12px;
+  }
+
+  .admin-buttons .btn {
+    padding: 10px 20px;
+  }
+}
+
